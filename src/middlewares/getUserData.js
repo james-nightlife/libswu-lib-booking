@@ -34,9 +34,9 @@ const getUserData = async (username) => {
         const data_sort = data_filter.sort((x, y) =>  y.start_date - x.start_date)
         const result = data_sort[0]
         return { 
-            email: result.gafe_mail,
-            name_th: `${result.name_th || ''} ${result.mname_th || ''} ${result.lname_th || ''}`,
-            name_en: `${result.name_en || ''} ${result.mname_en || ''} ${result.lname_en || ''}`,
+            email: result?.gafe_mail || `${username}@swu.ac.th`,
+            name_th: result ? `${result.name_th || ''} ${result.mname_th || ''} ${result.lname_th || ''}`: username,
+            name_en: result ? `${result.name_en || ''} ${result.mname_en || ''} ${result.lname_en || ''}`: username,
             type: (role === 'StudentSwu' ? 'นิสิต' : 'บุคลากร'),
             //user_id: (role === 'StudentSwu' ? result.student_id : result.employee_id)
         }
