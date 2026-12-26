@@ -33,6 +33,11 @@ const getUserData = async (username) => {
         const data_filter = data.filter((x) => x.buasri_id === username)
         const data_sort = data_filter.sort((x, y) =>  y.start_date - x.start_date)
         const result = data_sort[0]
+
+        if(!(/^[a-z]{2}[0-9]{9}$/.test(username) || /^[a-z]{1,}$/.test(username))){
+            throw new Error('Invalid username format');
+        }
+
         return { 
             email: result?.gafe_mail || `${username}@swu.ac.th`,
             name_th: result ? `${result.name_th || ''} ${result.mname_th || ''} ${result.lname_th || ''}`: username,
